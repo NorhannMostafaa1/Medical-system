@@ -1,9 +1,5 @@
 # Medical Diagnosis Expert System
 
-**AIE212 — Phase 4 | Alamein International University**
-Dr. Essam Abdellatef · Spring 2025/2026
-
----
 
 ## What it is
 
