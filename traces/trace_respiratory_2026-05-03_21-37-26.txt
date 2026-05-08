@@ -1,0 +1,101 @@
+==============================================================================
+MEDICAL DIAGNOSIS EXPERT SYSTEM - DECISION TRACE
+AIE212 Knowledge-Based Systems | Alamein International University
+==============================================================================
+
+Domain:     Respiratory & Fever
+Timestamp:  2026-05-03 21:37:26
+Primary:    Common Cold
+CF score:   +0.4800
+Urgency:    LOW
+Scenario:   standard_primary
+
+------------------------------------------------------------------------------
+INITIAL WORKING MEMORY (patient facts, all CF = 1.0)
+------------------------------------------------------------------------------
+    f1  fever                          = yes             (CF = +1.00)
+    f2  cough                          = dry             (CF = +1.00)
+    f3  runny_nose                     = yes             (CF = +1.00)
+    f4  sore_throat                    = no              (CF = +1.00)
+    f5  shortness_of_breath            = no              (CF = +1.00)
+    f6  body_aches                     = no              (CF = +1.00)
+    f7  fatigue                        = yes             (CF = +1.00)
+    f8  loss_of_smell                  = no              (CF = +1.00)
+    f9  loss_of_taste                  = no              (CF = +1.00)
+   f10  chest_tightness                = no              (CF = +1.00)
+   f11  symptom_duration               = 3               (CF = +1.00)
+   f12  symptom_onset                  = gradual         (CF = +1.00)
+   f13  fever_temp                     = 37.8            (CF = +1.00)
+   f14  influenza_vaccinated           = yes             (CF = +1.00)
+
+------------------------------------------------------------------------------
+INFERENCE TRACE: WM | CS | RULE | DEDUCTIONS
+------------------------------------------------------------------------------
+
+┌────┬─────────────┬─────────────────┬─────────────┬─────────────────────────┐
+│Cyc.│WM           │CS               │Rule         │Deductions + CF          │
+│    │             │                 │             │Arithmetic               │
+├════┼═════════════┼═════════════════┼═════════════┼═════════════════════════┤
+│1   │f1,f2,...,f15│R1(f1,f11)       │R1(f1,f11)   │f15 ->                   │
+│    │             │R2(f3,f2)        │             │gradual_onset_fever      │
+│    │             │R10(f14)         │             │(derived, CF = +0.600)   │
+│    │             │                 │             │CF_rule = min(1.00, 1.00)│
+│    │             │                 │             │= 1.000 * +0.60 = +0.600 │
+├────┼─────────────┼─────────────────┼─────────────┼─────────────────────────┤
+│2   │f1,f2,...,f16│R2(f3,f2)        │R2(f3,f2)    │f16 ->                   │
+│    │             │R10(f14)         │             │upper_respiratory_infecti│
+│    │             │                 │             │on (derived, CF = +0.700)│
+│    │             │                 │             │CF_rule = min(1.00, 1.00)│
+│    │             │                 │             │= 1.000 * +0.70 = +0.700 │
+├────┼─────────────┼─────────────────┼─────────────┼─────────────────────────┤
+│3   │f1,f2,...,f16│R3(f15,f16)      │R3(f15,f16)  │CF_rule = min(0.60, 0.70)│
+│    │             │R10(f14)         │             │= 0.600 * +0.80 = +0.480 │
+│    │             │                 │             │CF(Common Cold) was 0.0  │
+│    │             │                 │             │-> initialized to +0.480 │
+├────┼─────────────┼─────────────────┼─────────────┼─────────────────────────┤
+│4   │f1,f2,...,f16│R10(f14)         │R10(f14)     │CF_rule = 1.00 * -0.30 = │
+│    │             │                 │             │-0.300                   │
+│    │             │                 │             │CF(Influenza) was 0.0 -> │
+│    │             │                 │             │initialized to -0.300    │
+├════┼═════════════┼═════════════════┼═════════════┼═════════════════════════┤
+│END │—            │(empty)          │STOP         │Conflict Set empty.      │
+│    │             │                 │             │Session complete.        │
+└────┴─────────────┴─────────────────┴─────────────┴─────────────────────────┘
+
+------------------------------------------------------------------------------
+DERIVED FACTS (intermediate conclusions with computed CFs)
+------------------------------------------------------------------------------
+   f15  gradual_onset_fever            (CF = +0.600 from R1)
+   f16  upper_respiratory_infection    (CF = +0.700 from R2)
+
+------------------------------------------------------------------------------
+FINAL CONDITION CFs (ranked)
+------------------------------------------------------------------------------
+  Common Cold                CF = +0.4800
+  COVID-19                   CF = +0.0000
+  Strep Throat               CF = +0.0000
+  Pneumonia                  CF = +0.0000
+  Bronchitis                 CF = +0.0000
+  Influenza                  CF = -0.3000
+
+------------------------------------------------------------------------------
+URGENCY DETERMINATION
+------------------------------------------------------------------------------
+  Baseline from primary diagnosis : (Stage 1)
+  Emergency override              : none
+  Final urgency                   : LOW
+
+------------------------------------------------------------------------------
+PATIENT-FACING EXPLANATION
+------------------------------------------------------------------------------
+Based on your reported symptoms, the most likely condition is Common Cold with a confidence score of 48%.
+
+The system reached this conclusion because:
+  • Gradual-onset fever combined with upper respiratory symptoms matches the classic pattern of Common Cold.
+
+Your urgency level is: LOW
+Recommended action: Rest, increase fluid intake, and use over-the-counter cold medication if needed. No physician visit required unless symptoms worsen or persist beyond 7 days.
+
+==============================================================================
+END OF TRACE
+==============================================================================

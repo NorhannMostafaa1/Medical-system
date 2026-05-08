@@ -1,0 +1,112 @@
+==============================================================================
+MEDICAL DIAGNOSIS EXPERT SYSTEM - DECISION TRACE
+AIE212 Knowledge-Based Systems | Alamein International University
+==============================================================================
+
+Domain:     Neurological
+Timestamp:  2026-05-03 21:37:30
+Primary:    Stroke
+CF score:   +0.9966
+Urgency:    EMERGENCY
+Scenario:   standard_primary
+
+------------------------------------------------------------------------------
+INITIAL WORKING MEMORY (patient facts, all CF = 1.0)
+------------------------------------------------------------------------------
+    f1  headache                       = no              (CF = +1.00)
+    f2  headache_location              = none            (CF = +1.00)
+    f3  headache_onset                 = none            (CF = +1.00)
+    f4  neck_stiffness                 = no              (CF = +1.00)
+    f5  photophobia                    = no              (CF = +1.00)
+    f6  visual_aura                    = no              (CF = +1.00)
+    f7  facial_drooping                = yes             (CF = +1.00)
+    f8  arm_weakness                   = yes             (CF = +1.00)
+    f9  arm_weakness_side              = unilateral      (CF = +1.00)
+   f10  slurred_speech                 = yes             (CF = +1.00)
+   f11  confused_speech                = yes             (CF = +1.00)
+   f12  loss_of_consciousness          = no              (CF = +1.00)
+   f13  muscle_jerking                 = no              (CF = +1.00)
+   f14  dizziness                      = no              (CF = +1.00)
+   f15  balance_loss                   = no              (CF = +1.00)
+   f16  fever                          = no              (CF = +1.00)
+   f17  symptom_onset                  = sudden          (CF = +1.00)
+   f18  symptom_duration_minutes       = 30              (CF = +1.00)
+   f19  migraine_history               = no              (CF = +1.00)
+   f20  hypertension_history           = yes             (CF = +1.00)
+
+------------------------------------------------------------------------------
+INFERENCE TRACE: WM | CS | RULE | DEDUCTIONS
+------------------------------------------------------------------------------
+
+┌────┬─────────────┬─────────────────┬─────────────┬─────────────────────────┐
+│Cyc.│WM           │CS               │Rule         │Deductions + CF          │
+│    │             │                 │             │Arithmetic               │
+├════┼═════════════┼═════════════════┼═════════════┼═════════════════════════┤
+│1   │f1,f2,...,f20│R1(f7)           │R1(f7)       │CF_rule = 1.00 * +0.85 = │
+│    │             │R2(f8,f9)        │             │+0.850                   │
+│    │             │R3(f10,f11)      │             │CF(Stroke) was 0.0 ->    │
+│    │             │                 │             │initialized to +0.850    │
+├────┼─────────────┼─────────────────┼─────────────┼─────────────────────────┤
+│2   │f1,f2,...,f20│R2(f8,f9)        │R2(f8,f9)    │CF_rule = min(1.00, 1.00)│
+│    │             │R3(f10,f11)      │             │= 1.000 * +0.85 = +0.850 │
+│    │             │R4(CF(Stroke))   │             │Combining with prior     │
+│    │             │                 │             │CF(Stroke) = +0.850:     │
+│    │             │                 │             │+0.850 + +0.850 - (0.850 │
+│    │             │                 │             │* 0.850) = 1.700 - 0.722 │
+│    │             │                 │             │= +0.978                 │
+├────┼─────────────┼─────────────────┼─────────────┼─────────────────────────┤
+│3   │f1,f2,...,f20│R3(f10,f11)      │R3(f10,f11)  │CF_rule = max(1.00, 1.00)│
+│    │             │R4(CF(Stroke))   │             │= 1.000 * +0.85 = +0.850 │
+│    │             │                 │             │Combining with prior     │
+│    │             │                 │             │CF(Stroke) = +0.978:     │
+│    │             │                 │             │+0.978 + +0.850 - (0.978 │
+│    │             │                 │             │* 0.850) = 1.828 - 0.831 │
+│    │             │                 │             │= +0.997                 │
+├────┼─────────────┼─────────────────┼─────────────┼─────────────────────────┤
+│4   │f1,f2,...,f20│R4(CF(Stroke))   │R4(CF(Stroke)│CF_rule = 1.00 * +1.00 = │
+│    │             │                 │)            │+0.997                   │
+│    │             │                 │             │URGENCY -> EMERGENCY     │
+│    │             │                 │             │(escalation-only; prior  │
+│    │             │                 │             │was lower)               │
+├════┼═════════════┼═════════════════┼═════════════┼═════════════════════════┤
+│END │—            │(empty)          │STOP         │Conflict Set empty.      │
+│    │             │                 │             │Session complete.        │
+└────┴─────────────┴─────────────────┴─────────────┴─────────────────────────┘
+
+------------------------------------------------------------------------------
+DERIVED FACTS (intermediate conclusions with computed CFs)
+------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+FINAL CONDITION CFs (ranked)
+------------------------------------------------------------------------------
+  Stroke                     CF = +0.9966
+  Tension Headache           CF = +0.0000
+  Migraine                   CF = +0.0000
+  Meningitis                 CF = +0.0000
+  Vertigo                    CF = +0.0000
+  Epilepsy                   CF = +0.0000
+
+------------------------------------------------------------------------------
+URGENCY DETERMINATION
+------------------------------------------------------------------------------
+  Baseline from primary diagnosis : (Stage 1)
+  Emergency override              : R4
+  Final urgency                   : EMERGENCY
+
+------------------------------------------------------------------------------
+PATIENT-FACING EXPLANATION
+------------------------------------------------------------------------------
+Based on your reported symptoms, the most likely condition is Stroke with a confidence score of 100%.
+
+The system reached this conclusion because:
+  • Facial drooping is the 'F' of the FAST stroke criteria and a high-specificity indicator of Stroke.
+  • Unilateral arm weakness is the 'A' of FAST and a high-specificity Stroke indicator.
+  • Slurred or confused speech is the 'S' of FAST and a high-specificity Stroke indicator.
+
+Your urgency level is: EMERGENCY
+Recommended action: Call emergency services immediately. Do not drive to hospital. Report the approximate time of symptom onset - this is critical information for the responding medical team. Every minute without treatment reduces recoverable brain tissue.
+
+==============================================================================
+END OF TRACE
+==============================================================================

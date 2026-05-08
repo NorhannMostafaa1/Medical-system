@@ -1,0 +1,90 @@
+==============================================================================
+MEDICAL DIAGNOSIS EXPERT SYSTEM - DECISION TRACE
+AIE212 Knowledge-Based Systems | Alamein International University
+==============================================================================
+
+Domain:     Respiratory & Fever
+Timestamp:  2026-05-03 21:58:31
+Primary:    Pneumonia
+CF score:   +0.9500
+Urgency:    HIGH
+Scenario:   standard_primary
+
+------------------------------------------------------------------------------
+INITIAL WORKING MEMORY (patient facts, all CF = 1.0)
+------------------------------------------------------------------------------
+    f1  fever                          = yes             (CF = +1.00)
+    f2  cough                          = productive      (CF = +1.00)
+    f3  runny_nose                     = no              (CF = +1.00)
+    f4  sore_throat                    = no              (CF = +1.00)
+    f5  shortness_of_breath            = yes             (CF = +1.00)
+    f6  body_aches                     = no              (CF = +1.00)
+    f7  fatigue                        = yes             (CF = +1.00)
+    f8  loss_of_smell                  = no              (CF = +1.00)
+    f9  loss_of_taste                  = no              (CF = +1.00)
+   f10  chest_tightness                = yes             (CF = +1.00)
+   f11  symptom_duration               = 6               (CF = +1.00)
+   f12  symptom_onset                  = gradual         (CF = +1.00)
+   f13  fever_temp                     = 39.4            (CF = +1.00)
+   f14  SpO2                           = 91              (CF = +1.00)
+   f15  fever_duration                 = 6               (CF = +1.00)
+   f16  influenza_vaccinated           = no              (CF = +1.00)
+
+------------------------------------------------------------------------------
+INFERENCE TRACE: WM | CS | RULE | DEDUCTIONS
+------------------------------------------------------------------------------
+
+┌────┬─────────────┬─────────────────┬─────────────┬─────────────────────────┐
+│Cyc.│WM           │CS               │Rule         │Deductions + CF          │
+│    │             │                 │             │Arithmetic               │
+├════┼═════════════┼═════════════════┼═════════════┼═════════════════════════┤
+│1   │f1,f2,...,f16│R6(f14,f15)      │R6(f14,f15)  │CF_rule = min(1.00, 1.00)│
+│    │             │R7(f14)          │             │= 1.000 * +0.95 = +0.950 │
+│    │             │                 │             │CF(Pneumonia) was 0.0 -> │
+│    │             │                 │             │initialized to +0.950    │
+├────┼─────────────┼─────────────────┼─────────────┼─────────────────────────┤
+│2   │f1,f2,...,f16│R7(f14)          │R7(f14)      │CF_rule = 1.00 * +1.00 = │
+│    │             │                 │             │+1.000                   │
+│    │             │                 │             │URGENCY -> HIGH          │
+│    │             │                 │             │(escalation-only; prior  │
+│    │             │                 │             │was lower)               │
+├════┼═════════════┼═════════════════┼═════════════┼═════════════════════════┤
+│END │—            │(empty)          │STOP         │Conflict Set empty.      │
+│    │             │                 │             │Session complete.        │
+└────┴─────────────┴─────────────────┴─────────────┴─────────────────────────┘
+
+------------------------------------------------------------------------------
+DERIVED FACTS (intermediate conclusions with computed CFs)
+------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------
+FINAL CONDITION CFs (ranked)
+------------------------------------------------------------------------------
+  Pneumonia                  CF = +0.9500
+  Common Cold                CF = +0.0000
+  Influenza                  CF = +0.0000
+  COVID-19                   CF = +0.0000
+  Strep Throat               CF = +0.0000
+  Bronchitis                 CF = +0.0000
+
+------------------------------------------------------------------------------
+URGENCY DETERMINATION
+------------------------------------------------------------------------------
+  Baseline from primary diagnosis : (Stage 1)
+  Emergency override              : R7
+  Final urgency                   : HIGH
+
+------------------------------------------------------------------------------
+PATIENT-FACING EXPLANATION
+------------------------------------------------------------------------------
+Based on your reported symptoms, the most likely condition is Pneumonia with a confidence score of 95%.
+
+The system reached this conclusion because:
+  • Oxygen saturation below 94% combined with prolonged fever is a significant indicator of Pneumonia requiring immediate medical attention.
+
+Your urgency level is: HIGH
+Recommended action: Seek emergency care immediately. Low oxygen saturation and persistent fever indicate significant respiratory compromise. Do not delay.
+
+==============================================================================
+END OF TRACE
+==============================================================================
